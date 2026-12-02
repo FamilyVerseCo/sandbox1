@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>FamilyVerse invitation</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           background: #F5F8FB; color: #1E3A52; padding: 24px; }
+    main { max-width: 440px; width: 100%; text-align: center; }
+    img.logo { width: 160px; height: auto; }
+    h1 { font-size: 1.4rem; margin: 16px 0 8px; }
+    p { line-height: 1.5; margin: 8px 0; }
+    .muted { color: #5B6B78; font-size: 0.9rem; }
+    .env { display: table; margin: 0 auto 12px; padding: 2px 10px; border-radius: 11px; font-size: 0.8rem; font-weight: 600;
+           background: #E8DEF8; border: 1px solid #7D5260; color: #31111D; }
+    .button { display: inline-block; background: #1E3A52; color: #fff; padding: 12px 24px; border-radius: 24px;
+              text-decoration: none; margin: 8px 4px; font-weight: 600; }
+    .button.secondary { background: #CDDBE7; color: #1E3A52; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="env">Sandbox1 test environment</div>
+    <img class="logo" src="/logo.png" alt="FamilyVerse">
+    <h1>Family tree invitation (Sandbox1)</h1>
+    <p>This invitation belongs to the <strong>Sandbox1</strong> test environment.</p>
+    <p>On a phone: install the Sandbox1 build of FamilyVerse, then open the link from the invitation email again.</p>
+    <p>On a computer: open it in the locally running web app (<code>flutter run -d chrome --web-port=<span id="port"></span> --dart-define-from-file=config/sandbox1.json</code>).</p>
+    <a id="local" class="button secondary">Open in local web app</a>
+    <p id="missing" class="muted" hidden>This link has no invitation token.</p>
+  </main>
+  <script>
+    // Port of the local web app (flutter run --web-port=…).
+    const LOCAL_PORT = 5000;
+    document.getElementById('port').textContent = LOCAL_PORT;
+    const token = new URLSearchParams(location.search).get('token');
+    const link = document.getElementById('local');
+    if (token) {
+      const url = new URL(`http://localhost:${LOCAL_PORT}/invite`);
+      url.searchParams.set('token', token);
+      link.href = url.toString();
+    } else {
+      link.hidden = true;
+      document.getElementById('missing').hidden = false;
+    }
+  </script>
+</body>
+</html>
